@@ -30,7 +30,8 @@ def llm(messages, tools):
         with urllib.request.urlopen(req, timeout=180) as r:
             reply = json.load(r)["choices"][0]["message"]
     except urllib.error.HTTPError as e:
-        sys.exit(f"model API error {e.code} for {body['model']}: {e.read().decode()[:300]}")
+        print(f"model API error {e.code} for {body['model']}: {e.read().decode()[:300]}", flush=True)
+        os._exit(1)  # sys.exit inside the MCP task groups prints a long traceback
     # Send back only the standard fields in the next turn.
     return {k: reply[k] for k in ("role", "content", "tool_calls") if reply.get(k) is not None}
 

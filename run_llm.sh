@@ -4,11 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 export LLM_BASE_URL="${LLM_BASE_URL:-https://integrate.api.nvidia.com/v1}"
-export LLM_MODEL="${LLM_MODEL:-nvidia/nemotron-3-ultra-550b-a55b}"
 if [ -z "${LLM_API_KEY:-}" ]; then
     read -rsp "NVIDIA API key (input hidden): " LLM_API_KEY; echo
     export LLM_API_KEY
 fi
+
+LLM_MODEL=$(python3 pick_model.py)   # set LLM_MODEL beforehand to force one
+export LLM_MODEL
 
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
