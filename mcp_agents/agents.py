@@ -4,7 +4,7 @@ the inventory agent asks, the purchasing agent acts and answers.
 LLM mode:     set LLM_API_KEY, LLM_MODEL, LLM_BASE_URL (OpenAI-compatible API).
 Offline mode: no key; fixed rules replace the model, to test the plumbing.
 """
-import asyncio, json, os, sys, urllib.request
+import asyncio, json, os, sys, urllib.error, urllib.request
 from pathlib import Path
 from mcp import StdioServerParameters, stdio_client
 from mcp.client import Client
@@ -26,8 +26,13 @@ def llm(messages, tools):
     req = urllib.request.Request(
         os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions", json.dumps(body).encode(),
         {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["LLM_API_KEY"]})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)["choices"][0]["message"]
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            reply = json.load(r)["choices"][0]["message"]
+    except urllib.error.HTTPError as e:
+        sys.exit(f"model API error {e.code} for {body['model']}: {e.read().decode()[:300]}")
+    # Send back only the standard fields in the next turn.
+    return {k: reply[k] for k in ("role", "content", "tool_calls") if reply.get(k) is not None}
 
 async def llm_agent(role, task, client, extra=None):
     """Loop: the model picks a tool, we run it, the model reads the result."""
