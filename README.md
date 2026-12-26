@@ -22,7 +22,7 @@ Without a key, fixed rules replace the model.
 
 ## WSO2
 
-Copy `wso2/OrderAPI.xml` to `repository/deployment/server/synapse-configs/default/api/`,
+Copy `wso2/OrderAPI.xml` to `repository/deployment/server/synapse-configs/default/api/` (create the `api` folder if it is missing),
 run `bin/micro-integrator.sh`, start `esb/supplier.py`, then:
 
     curl -i http://127.0.0.1:8290/orders -H "Content-Type: application/json" \
