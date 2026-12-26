@@ -9,8 +9,7 @@ if [ -z "${LLM_API_KEY:-}" ]; then
     export LLM_API_KEY
 fi
 
-LLM_MODEL=$(python3 pick_model.py)   # set LLM_MODEL beforehand to force one
-export LLM_MODEL
+export LLM_MODEL="${LLM_MODEL:-qwen/qwen4-35b-a3b}"
 
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt

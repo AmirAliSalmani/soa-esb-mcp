@@ -22,7 +22,8 @@ def value(result):
     return data["result"] if isinstance(data, dict) and set(data) == {"result"} else data
 
 def llm(messages, tools):
-    body = {"model": os.environ["LLM_MODEL"], "messages": messages, "tools": tools}
+    body = {"model": os.environ["LLM_MODEL"], "messages": messages, "tools": tools,
+            "max_tokens": 1024, "chat_template_kwargs": {"enable_thinking": False}}  # no reasoning: faster
     req = urllib.request.Request(
         os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions", json.dumps(body).encode(),
         {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["LLM_API_KEY"]})
