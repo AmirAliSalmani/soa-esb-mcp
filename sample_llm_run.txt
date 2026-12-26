@@ -1,0 +1,20 @@
+model: nvidia/nemotron-3.5-super-vl-120b-a12b
+mode: LLM
+  tool call: list_low_stock {}
+  tool call: ask_purchasing {'item': 'laptop', 'quantity': 7}
+Inventory agent -> Purchasing agent: need 7 x laptop
+  tool call: create_order {'item': 'laptop', 'quantity': 7}
+Purchasing agent -> Inventory agent: I have placed the order for 7 laptops. Your order ID is **1001** and its state is **accepted**.
+  tool call: ask_purchasing {'item': 'monitor', 'quantity': 4}
+Inventory agent -> Purchasing agent: need 4 x monitor
+  tool call: create_order {'item': 'monitor', 'quantity': 4}
+Purchasing agent -> Inventory agent: Order placed successfully: **order_id 1002**, 4 units of monitor, state: accepted.
+I’ve checked the warehouse and identified two items that need restocking:
+
+- **Laptops:** Order placed for 7 units (Order ID: 1001)  
+- **Monitors:** Order placed for 4 units (Order ID: 1002)
+
+Both orders have been accepted by the purchasing agent and will be processed for delivery.
+
+supplier got <message><ProductCode>laptop</ProductCode><Qty>7</Qty><timestamp>2026-12-26T12:40:22Z</timestamp></message>
+supplier got <message><ProductCode>monitor</ProductCode><Qty>4</Qty><timestamp>2026-12-26T12:40:25Z</timestamp></message>

@@ -16,7 +16,8 @@
     python esb.py                          # terminal 2
     python ../mcp_agents/agents.py         # terminal 3
 
-LLM mode: set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` (any OpenAI-compatible API).
+LLM mode: `bash run_llm.sh` asks for an NVIDIA API key and runs `nvidia/nemotron-3.5-super-vl-120b-a12b` (output of one run: `sample_llm_run.txt`).
+For another OpenAI-compatible API, set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`.
 Without a key, fixed rules replace the model.
 
 ## WSO2
