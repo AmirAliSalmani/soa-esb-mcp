@@ -9,7 +9,7 @@ if [ -z "${LLM_API_KEY:-}" ]; then
     export LLM_API_KEY
 fi
 
-export LLM_MODEL="${LLM_MODEL:-qwen/qwen4-35b-a3b}"
+export LLM_MODEL="${LLM_MODEL:-nvidia/nemotron-3.5-super-vl-120b-a12b}"
 
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
