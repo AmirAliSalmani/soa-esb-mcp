@@ -1,0 +1,5 @@
+mode: offline rules
+Inventory agent -> Purchasing agent: need 7 x laptop
+Purchasing agent -> Inventory agent: {'order_id': '1001', 'state': 'accepted'}
+Inventory agent -> Purchasing agent: need 4 x monitor
+Purchasing agent -> Inventory agent: {'order_id': '1002', 'state': 'accepted'}

@@ -1,0 +1,19 @@
+{
+  "endpoints": { "supplier": { "url": "http://127.0.0.1:9000/orders", "timeout": 5 } },
+  "sequences": {
+    "order_in": [
+      { "type": "log", "label": "in" },
+      { "type": "timestamp" },
+      { "type": "filter", "required": ["item", "quantity"] },
+      { "type": "transform", "rename": { "item": "ProductCode", "quantity": "Qty" }, "to": "application/xml" },
+      { "type": "send", "endpoint": "supplier" }
+    ],
+    "order_out": [
+      { "type": "transform", "rename": { "OrderId": "order_id", "State": "state" }, "to": "application/json" },
+      { "type": "log", "label": "out" }
+    ]
+  },
+  "proxies": {
+    "/orders": { "in": "order_in", "out": "order_out", "api_key": "demo-key", "throttle_per_minute": 30 }
+  }
+}

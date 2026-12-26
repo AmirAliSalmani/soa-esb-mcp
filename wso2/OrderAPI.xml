@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse" name="OrderAPI" context="/orders">
+  <resource methods="POST" uri-template="/">
+    <inSequence>
+      <log category="INFO"><message>order received</message></log>
+      <payloadFactory media-type="xml">
+        <format>
+          <message xmlns=""><ProductCode>$1</ProductCode><Qty>$2</Qty></message>
+        </format>
+        <args>
+          <arg evaluator="json" expression="$.item"/>
+          <arg evaluator="json" expression="$.quantity"/>
+        </args>
+      </payloadFactory>
+      <property name="DISABLE_CHUNKING" value="true" scope="axis2"/>
+      <call>
+        <endpoint><http method="post" uri-template="http://127.0.0.1:9000/orders"/></endpoint>
+      </call>
+      <property name="messageType" value="application/json" scope="axis2"/>
+      <respond/>
+    </inSequence>
+    <faultSequence/>
+  </resource>
+</api>
